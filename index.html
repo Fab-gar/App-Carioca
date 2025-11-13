@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anotador de Carioca</title>
+    <!-- Carga de Tailwind CSS para un diseño moderno y responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de estilos personalizados -->
+    <link rel="stylesheet" href="style.css">    
+    <!-- Fuente Inter de Google Fonts (si se usa en style.css) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="p-4 sm:p-8 min-h-screen">
+
+    <!-- Overlay para solicitar rotación en móviles -->
+    <div id="rotate-device-overlay">
+        <div class="flex flex-col items-center justify-center text-center h-full">
+            <p class="text-white text-5xl mb-4">🔄</p>
+            <p class="text-white text-xl">Por favor, gira tu dispositivo</p>
+            <p class="text-gray-400 text-sm mt-2">Esta aplicación se ve mejor en modo horizontal.</p>
+        </div>
+    </div>
+
+    <!-- Modal de Configuración Inicial -->
+    <div id="setup-modal" class="fixed inset-0 bg-black bg-opacity-85 flex items-center justify-center z-40">
+        <div class="card p-6 rounded-xl w-full max-w-lg mx-4">
+            <!-- Header movido aquí -->
+            <header class="mb-6">
+                <h1 class="text-3xl font-extrabold text-center text-red-400">Anotador de Carioca</h1>
+                <p class="text-center text-sm mt-1 text-gray-400">Configura tu partida para comenzar.</p>
+            </header>
+
+            <!-- Controles movidos aquí -->
+            <div id="controls-section">
+                <div class="flex flex-col sm:flex-row gap-4 items-center mb-4">
+                    <input type="text" id="player-name-input" placeholder="Nombre del Jugador" class="flex-grow p-3 rounded-lg bg-gray-700 text-white placeholder-gray-400 border border-gray-600 focus:ring-red-500 focus:border-red-500 transition duration-150">
+                    <button id="add-player-btn" class="w-full sm:w-auto px-4 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg shadow-md transition duration-150">
+                        Agregar
+                    </button>
+                </div>
+
+                <!-- Lista de jugadores en el modal -->
+                <div id="modal-player-list" class="mb-4 text-center"></div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-between items-center mt-6">
+                    <button id="new-game-btn" class="w-full sm:w-auto px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-semibold rounded-lg shadow-md transition duration-150">
+                        Borrar Todo
+                    </button>
+                    <button id="show-board-btn" class="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow-md transition duration-150 disabled:opacity-50 disabled:cursor-not-allowed">
+                        Ver Tablero
+                    </button>
+                </div>
+                <div class="text-center text-sm text-gray-400 mt-4">
+                    <span id="game-status">Cargando partida...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal del Anotador (inicialmente oculto) -->
+    <div id="main-container" class="max-w-6xl mx-auto hidden">
+        <!-- Botón para volver a la configuración -->
+        <div class="flex justify-end mb-4 gap-4">
+            <button id="reset-scores-btn" class="px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold rounded-lg shadow-md transition duration-150">
+                Reiniciar Puntajes
+            </button>
+            <button id="reset-table-btn" class="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-semibold rounded-lg shadow-md transition duration-150">
+                Configurar Partida
+            </button>
+        </div>
+
+        <div id="scoreboard-container" class="responsive-table card p-0 rounded-xl overflow-hidden">
+            <table id="scoreboard" class="w-full text-sm text-left border-collapse">
+                <thead id="scoreboard-head">
+                    <!-- Encabezado generado por JS -->
+                </thead>
+                <tbody id="scoreboard-body">
+                    <!-- Filas generadas por JS -->
+                </tbody>
+            </table>
+            <div id="no-players-message" class="p-6 text-center text-gray-500 hidden">
+                ¡Agrega al menos un jugador para comenzar!
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para notificaciones -->
+    <div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 transition-opacity duration-300 opacity-0 hidden">
+        <div class="bg-[#161b22] p-6 rounded-lg shadow-xl max-w-sm mx-auto transform transition-transform duration-300 scale-95 border border-[#30363d]">
+            <h3 class="text-xl font-bold mb-4 text-red-400" id="modal-title"></h3>
+            <p class="text-gray-300 mb-6" id="modal-message"></p>
+            <div class="flex justify-end space-x-3">
+                <button id="modal-cancel" class="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition duration-150">Cancelar</button>
+                <button id="modal-confirm" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition duration-150">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carga del script principal de la aplicación -->
+    <script src="script.js"></script>
+</body>
+</html>

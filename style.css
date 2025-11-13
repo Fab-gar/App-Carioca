@@ -1,0 +1,136 @@
+/* Fuente Inter de Google Fonts */
+/* Ya está enlazada en el HTML, pero si se usara @import, iría aquí */
+
+/* Estilos personalizados para un tema oscuro y moderno */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0d1117; /* Fondo oscuro tipo GitHub */
+    color: #c9d1d9;
+}
+.header-bg {
+    background-color: #161b22;
+}
+.card {
+    background-color: #161b22;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
+    border: 1px solid #30363d;
+}
+.score-input {
+    width: 100%;
+    padding: 0.5rem;
+    text-align: center;
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 0.375rem; /* rounded-md */
+    color: #c9d1d9;
+    transition: border-color 0.2s;
+}
+.score-input:focus {
+    outline: none;
+    border-color: #58a6ff; /* Azul claro para enfocar */
+}
+.total-row {
+    background-color: #21262d !important;
+    font-weight: bold;
+}
+.active-round {
+    background-color: #30363d !important;
+}
+/* Estilo para la tabla en dispositivos pequeños */
+@media (max-width: 640px) {
+    .responsive-table {
+        overflow-x: auto; /* Permite scroll horizontal */
+    }
+}
+
+/* Estilo para el botón de corte (-10) */
+.cut-button {
+    position: absolute;
+    right: 0.5rem; /* 8px */
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0; /* Oculto por defecto */
+    transition: opacity 0.2s;
+    cursor: pointer;
+    font-size: 0.8rem;
+    padding: 0.1rem 0.2rem;
+}
+.group\/cell:hover .cut-button {
+    opacity: 0.6; /* Visible al pasar el mouse sobre la celda */
+}
+.cut-button:hover {
+    opacity: 1; /* Totalmente visible al pasar el mouse sobre el botón */
+}
+
+/* Ajuste para el encabezado pegajoso de la tabla */
+.sticky-header {
+    position: sticky;
+    top: 0; /* Se pega en la parte superior del contenedor de la tabla */
+    z-index: 20; /* Asegura que esté por encima del cuerpo de la tabla */
+}
+
+/* Media queries para hacer la app responsiva */
+@media (max-width: 768px) {
+    .score-input {
+        font-size: 0.8rem; /* Reduce el tamaño de la fuente en pantallas pequeñas */
+    }
+
+    .cut-button {
+        font-size: 0.7rem; /* Reduce el tamaño del botón de corte */
+    }
+}
+
+/* Media query para móviles en modo horizontal (landscape) */
+@media (orientation: landscape) and (max-height: 500px) {
+    /* Reduce el padding general del body para aprovechar más espacio */
+    body {
+        padding: 0.5rem;
+    }
+
+    /* Ajustes en el modal de configuración */
+    .card h1 {
+        font-size: 1.5rem; /* Reducir título principal */
+    }
+    #player-name-input, #add-player-btn, #new-game-btn, #show-board-btn {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    /* Ajustes en la tabla de puntuaciones */
+    #scoreboard th, #scoreboard td {
+        padding: 0.25rem 0.5rem; /* Menos padding vertical y horizontal */
+        font-size: 0.8rem; /* Fuente más pequeña en toda la tabla */
+    }
+
+    .score-input {
+        padding: 0.25rem; /* Menos padding en los inputs */
+    }
+
+    .total-row td.text-lg {
+        font-size: 0.9rem !important; /* Ajustar tamaño del total */
+    }
+}
+
+/* Lógica para forzar la vista horizontal en móviles */
+/* Por defecto, el overlay está oculto */
+#rotate-device-overlay {
+    display: none;
+}
+
+/* Cuando la pantalla es de móvil y está en vertical... */
+@media screen and (orientation: portrait) and (max-width: 850px) {
+    /* ...oculta todo el contenido de la app... */
+    #setup-modal, #main-container, #custom-modal {
+        display: none !important;
+    }
+
+    /* ...y muestra el mensaje para rotar el dispositivo. */
+    #rotate-device-overlay {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        background-color: #0d1117;
+        z-index: 100;
+    }
+}
